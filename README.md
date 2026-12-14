@@ -5,8 +5,8 @@ Published online 22 May 2026 · [doi:10.1038/s44287-026-00294-7](https://doi.org
 
 [**Download PDF ↓**](https://raw.githubusercontent.com/bruz-z/bio-inspired-cognitive-navigation-for-robots/main/Bio-inspired-cognitive-navigation-for-robots.pdf) · [Read PDF](Bio-inspired-cognitive-navigation-for-robots.pdf) · [**Article homepage**](https://bruz-z.github.io/bio-inspired-cognitive-navigation-for-robots/) · [ResearchGate](https://www.researchgate.net/publication/405167885_Bio-inspired_cognitive_navigation_for_robots) · [Journal article](https://www.nature.com/articles/s44287-026-00294-7) · [BibTeX](citation.bib) · [RIS](citation.ris)
 
-[Zhaotie Hao](https://orcid.org/0009-0009-4181-5453) (郝肇铁)<sup>1</sup>, [Bin Guo](https://orcid.org/0000-0001-6097-2467) (郭斌)<sup>1</sup>, [Yasan Ding](https://orcid.org/0000-0001-9051-5865) (丁亚三)<sup>1</sup>, [Linwei Li](https://orcid.org/0009-0000-1577-0516) (李林炜)<sup>1</sup>,<br>
-[Shiqi Liu](https://orcid.org/0009-0009-3382-4114) (刘士琦)<sup>1</sup>, [Tingting Gao](https://orcid.org/0009-0006-3241-6627) (高婷婷)<sup>1</sup>, [Sicong Liu](https://orcid.org/0000-0003-4402-1260) (刘思聪)<sup>1</sup> & [Zhiwen Yu](https://orcid.org/0000-0002-9905-3238) (於志文)<sup>1,2</sup>
+[Zhaotie Hao](https://orcid.org/0009-0009-4181-5453)<sup>1</sup>, [Bin Guo](https://orcid.org/0000-0001-6097-2467)<sup>1</sup>, [Yasan Ding](https://orcid.org/0000-0001-9051-5865)<sup>1</sup>, [Linwei Li](https://orcid.org/0009-0000-1577-0516)<sup>1</sup>,<br>
+[Shiqi Liu](https://orcid.org/0009-0009-3382-4114)<sup>1</sup>, [Tingting Gao](https://orcid.org/0009-0006-3241-6627)<sup>1</sup>, [Sicong Liu](https://orcid.org/0000-0003-4402-1260)<sup>1</sup> & [Zhiwen Yu](https://orcid.org/0000-0002-9905-3238)<sup>1,2</sup>
 
 ¹ School of Computer Science, Northwestern Polytechnical University, Xi’an, China<br>
 ² Harbin Engineering University, Harbin, China
