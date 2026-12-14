@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: Please cite the review article using the reference below.
+title: Bio-inspired cognitive navigation for robots (article website)
+authors:
+- family-names: Hao
+  given-names: Zhaotie
+  orcid: https://orcid.org/0009-0009-4181-5453
+- family-names: Guo
+  given-names: Bin
+  orcid: https://orcid.org/0000-0001-6097-2467
+- family-names: Ding
+  given-names: Yasan
+  orcid: https://orcid.org/0000-0001-9051-5865
+- family-names: Li
+  given-names: Linwei
+  orcid: https://orcid.org/0009-0000-1577-0516
+- family-names: Liu
+  given-names: Shiqi
+  orcid: https://orcid.org/0009-0009-3382-4114
+- family-names: Gao
+  given-names: Tingting
+  orcid: https://orcid.org/0009-0006-3241-6627
+- family-names: Liu
+  given-names: Sicong
+  orcid: https://orcid.org/0000-0003-4402-1260
+- family-names: Yu
+  given-names: Zhiwen
+  orcid: https://orcid.org/0000-0002-9905-3238
+url: https://bruz-z.github.io/bio-inspired-cognitive-navigation-for-robots/
+preferred-citation:
+  type: article
+  title: Bio-inspired cognitive navigation for robots
+  authors:
+  - family-names: Hao
+    given-names: Zhaotie
+    orcid: https://orcid.org/0009-0009-4181-5453
+  - family-names: Guo
+    given-names: Bin
+    orcid: https://orcid.org/0000-0001-6097-2467
+  - family-names: Ding
+    given-names: Yasan
+    orcid: https://orcid.org/0000-0001-9051-5865
+  - family-names: Li
+    given-names: Linwei
+    orcid: https://orcid.org/0009-0000-1577-0516
+  - family-names: Liu
+    given-names: Shiqi
+    orcid: https://orcid.org/0009-0009-3382-4114
+  - family-names: Gao
+    given-names: Tingting
+    orcid: https://orcid.org/0009-0006-3241-6627
+  - family-names: Liu
+    given-names: Sicong
+    orcid: https://orcid.org/0000-0003-4402-1260
+  - family-names: Yu
+    given-names: Zhiwen
+    orcid: https://orcid.org/0000-0002-9905-3238
+  journal: Nature Reviews Electrical Engineering
+  volume: 3
+  issue: 6
+  start: 368
+  end: 380
+  year: 2026
+  date-published: '2026-05-22'
+  doi: 10.1038/s44287-026-00294-7
+  url: https://doi.org/10.1038/s44287-026-00294-7

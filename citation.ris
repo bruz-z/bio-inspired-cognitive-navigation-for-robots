@@ -1,0 +1,22 @@
+TY  - JOUR
+TI  - Bio-inspired cognitive navigation for robots
+AU  - Hao, Zhaotie
+AU  - Guo, Bin
+AU  - Ding, Yasan
+AU  - Li, Linwei
+AU  - Liu, Shiqi
+AU  - Gao, Tingting
+AU  - Liu, Sicong
+AU  - Yu, Zhiwen
+JO  - Nature Reviews Electrical Engineering
+PY  - 2026
+Y1  - 2026/05/22
+VL  - 3
+IS  - 6
+SP  - 368
+EP  - 380
+SN  - 2948-1201
+DO  - 10.1038/s44287-026-00294-7
+UR  - https://doi.org/10.1038/s44287-026-00294-7
+AB  - Animals navigate unfamiliar environments for hours on minimal energy, yet current robotic navigation systems — whether model-based or data-driven — struggle to generalize, operate within tight energy budgets or respond rapidly enough to changing conditions. These shortcomings reflect a fundamental absence: robots lack the integrated cognitive architecture that underpins biological navigation. This Review examines how biological principles can close this gap, showing that cognitive maps, adaptive memory and hierarchical planning translate into robotic architectures capable of flexible, energy-efficient navigation, and evaluates real-world deployment, including low-power neuromorphic implementations. Bridging biology and engineering will require advances in spatial representation, knowledge use and spatial reasoning, together with sustained interdisciplinary collaboration.
+ER  -
