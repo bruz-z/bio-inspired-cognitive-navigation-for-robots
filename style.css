@@ -84,6 +84,14 @@ pre {font:14px/1.65 ui-monospace,Menlo,Consolas,monospace; margin-bottom:18px; w
 #status {position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%)}
 footer {flex-wrap:wrap; border-top:1px solid var(--rule); padding:26px 0 40px; font-size:14px; color:var(--muted)}
 
+.bibliography {padding:0 0 0 2.7em; font:16px/1.55 var(--serif); overflow-wrap:anywhere}
+.bibliography li {padding:13px 0 13px 6px; border-top:1px solid var(--rule); scroll-margin-top:24px}
+.bibliography li::marker {font:500 13px var(--sans); font-variant-numeric:tabular-nums; color:var(--muted)}
+.bibliography a,.back-to-refs {color:var(--green); text-decoration:underline; text-decoration-color:#a2bdb6; text-decoration-thickness:1px}
+.bibliography span {color:var(--muted)}
+.bibliography li:target {background:#fdf4df}
+.back-to-refs {display:inline-block; font-size:14px; margin-top:10px}
+
 @media(max-width:1100px) {
   .wide-nav {gap:15px; font-size:13px}
   .journal {font-size:19px}
@@ -154,6 +162,9 @@ footer {flex-wrap:wrap; border-top:1px solid var(--rule); padding:26px 0 40px; f
   .tools {gap:14px; font-size:13px}
   .tools button {width:100%}
   .entry details {padding:0 12px}
+  .bibliography {padding-left:2.2em}
+  .bibliography li {padding-left:3px}
+  .bibliography li::marker {font-size:12px}
   pre {font-size:12px; line-height:1.5}
   table,tbody,tr,th,td {display:block; width:100%!important}
   thead {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
