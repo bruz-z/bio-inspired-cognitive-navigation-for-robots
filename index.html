@@ -10,6 +10,7 @@
   <meta property="og:title" content="Bio-inspired cognitive navigation for robots">
   <meta property="og:description" content="Zhaotie Hao et al. · Nature Reviews Electrical Engineering 3, 368–380 (2026). Read the review and download the citation.">
   <meta property="og:url" content="https://bruz-z.github.io/bio-inspired-cognitive-navigation-for-robots/">
+  <meta name="citation_pdf_url" content="https://bruz-z.github.io/bio-inspired-cognitive-navigation-for-robots/Bio-inspired-cognitive-navigation-for-robots.pdf">
   <meta name="citation_title" content="Bio-inspired cognitive navigation for robots">
   <meta name="citation_author" content="Hao, Zhaotie">
   <meta name="citation_author" content="Guo, Bin">
@@ -110,22 +111,55 @@
 }
   </script>
   <link rel="icon" type="image/svg+xml" href="compass.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <meta property="og:image" content="https://bruz-z.github.io/bio-inspired-cognitive-navigation-for-robots/assets/cognitive-navigation.jpg">
+  <meta property="og:image:width" content="1254">
+  <meta property="og:image:height" content="1254">
+  <meta property="og:image:alt" content="An orange path links a neuron, a pattern of grid cell firing fields and a wheeled robot.">
+  <meta name="twitter:card" content="summary">
+  <script defer src="spatial-codes.js"></script>
 </head>
 <body id="top">
   <header class="frame">
     <a class="journal" href="https://www.nature.com/articles/s44287-026-00294-7"><img src="compass.svg" width="34" height="34" alt="">Nature Reviews Electrical Engineering</a>
-    <nav aria-label="Article">
+    <nav class="wide-nav" aria-label="Article">
+      <a href="#framework">Framework</a>
+      <a href="#spatial-codes">Spatial codes</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="references.html">References</a>
       <a href="#abstract">Abstract</a>
-      <a href="#citation">Citation</a>
       <a href="https://github.com/bruz-z/bio-inspired-cognitive-navigation-for-robots">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
+    <details class="menu">
+      <summary>Contents</summary>
+      <nav aria-label="Page contents">
+          <a href="#framework">Framework</a>
+          <a href="#spatial-codes">Spatial codes</a>
+          <a href="#maps">Maps</a>
+          <a href="#deployment">Deployment</a>
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="#outlook">Open questions</a>
+          <a href="#reading">Reading list</a>
+          <a href="#abstract">Abstract</a>
+          <a href="#citation">Citation</a>
+          <a href="references.html">All references</a>
+          <a href="https://github.com/bruz-z/bio-inspired-cognitive-navigation-for-robots">GitHub ↗</a>
+      </nav>
+    </details>
   </header>
   <main class="frame">
     <article>
       <div class="hero">
-        <p class="kicker"><strong>Review article</strong><span>Published online <time datetime="2026-05-22">22 May 2026</time></span></p>
+        <div class="intro">
+          <p class="kicker"><strong>Review article</strong><span>Published online <time datetime="2026-05-22">22 May 2026</time></span></p>
         <h1>Bio-inspired cognitive<br> navigation for robots</h1>
+          <p class="question">How can a robot use spatial memory to find a detour when a familiar route is blocked?</p>
+        </div>
+        <figure class="cover">
+          <a href="#spatial-codes"><img src="assets/cognitive-navigation.jpg" fetchpriority="high" width="1254" height="1254" alt="An orange path links a neuron, a pattern of grid cell firing fields and a wheeled robot."></a>
+          <figcaption>AI-generated concept illustration <span aria-hidden="true">·</span> <a href="#spatial-codes">Explore spatial codes ↓</a></figcaption>
+        </figure>
+        <div class="credits">
         <ul class="authors" aria-label="Authors">
           <li><a href="https://orcid.org/0009-0009-4181-5453" title="Zhaotie Hao (郝肇铁) · ORCID">Zhaotie Hao</a><sup>1</sup></li>
           <li><a href="https://orcid.org/0000-0001-6097-2467" title="Bin Guo (郭斌) · ORCID">Bin Guo</a><sup>1</sup></li>
@@ -141,13 +175,155 @@
           <li><sup>2</sup> Harbin Engineering University, Harbin, China</li>
         </ol>
         <div class="links">
-          <a class="primary" href="https://www.researchgate.net/publication/405167885_Bio-inspired_cognitive_navigation_for_robots">Full text on ResearchGate <span aria-hidden="true">↗</span></a>
-          <a href="https://doi.org/10.1038/s44287-026-00294-7">Journal article <span aria-hidden="true">↗</span></a>
+          <a id="download" class="primary" download="Bio-inspired-cognitive-navigation-for-robots.pdf" href="Bio-inspired-cognitive-navigation-for-robots.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+          <a href="Bio-inspired-cognitive-navigation-for-robots.pdf">Read PDF <span aria-hidden="true">↗</span></a>
           <a href="#citation">Cite <span aria-hidden="true">↓</span></a>
         </div>
+        <p class="file-meta">13 pages · 1.4 MB <span>·</span> <a href="https://doi.org/10.1038/s44287-026-00294-7">Journal article ↗</a> <span>·</span> <a href="https://www.researchgate.net/publication/405167885_Bio-inspired_cognitive_navigation_for_robots">ResearchGate ↗</a></p>
+        </div>
       </div>
+      <section id="framework" aria-labelledby="framework-title">
+        <div class="rail">
+          <h2 id="framework-title">From biology to robotics</h2>
+          <p class="folio"><a href="Bio-inspired-cognitive-navigation-for-robots.pdf#page=6" title="Open the PDF at page 6">pp. 369–375 · Fig. 3 ↗</a></p>
+        </div>
+        <div class="entry">
+          <p class="lead">Imagine a robot returning to a charging dock. A trolley now blocks the corridor it used yesterday. Stopping short of the trolley is a local decision. Deciding whether another corridor leads to the dock calls for a memory of how places connect.</p>
+          <p class="explain">The review connects four features of biological navigation to decisions a robot makes along the way.</p>
+          <table class="functions">
+            <thead><tr><th scope="col">Function</th><th scope="col">Biological principle</th><th scope="col">In a robot</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Localization<small>Where am I?</small></th><td data-label="Biological principle">Path integration tracks position from movement and turns. Recognizing a familiar landmark helps correct the drift that builds up along the way.</td><td data-label="In a robot">A robot combines wheel or inertial measurements with a camera view. Recognizing a doorway can correct its estimated position after a long turn.</td></tr>
+              <tr><th scope="row">Cognitive maps<small>What connects to what?</small></th><td data-label="Biological principle">The hippocampus and entorhinal cortex help represent spatial relationships at several scales. Predictive maps also encode which places are likely to come next.</td><td data-label="In a robot">A robot can represent the doorway as a link between rooms. A learned prediction of which places lie ahead can help it evaluate a detour.</td></tr>
+              <tr><th scope="row">Memory<small>What is worth keeping?</small></th><td data-label="Biological principle">An unexpected event can trigger replay of a past experience. Over time, recurring patterns across episodes can become more general knowledge.</td><td data-label="In a robot">A robot could store a distinctive junction and retrieve it on a later trip. It still has to distinguish a temporary obstruction from a lasting change to the building.</td></tr>
+              <tr><th scope="row">Planning<small>Which decision comes first?</small></th><td data-label="Biological principle">People can plan a route through a building and adjust their steps to avoid obstacles along the way.</td><td data-label="In a robot">A global planner selects the next corridor. A local controller steers through the doorway and responds to people crossing the path.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="spatial-codes" aria-labelledby="spatial-codes-title">
+        <div class="rail">
+          <h2 id="spatial-codes-title">Spatial codes</h2>
+          <p class="folio"><a href="Bio-inspired-cognitive-navigation-for-robots.pdf#page=4" title="Open the PDF at page 4">Box 1 · p. 371 ↗</a></p>
+        </div>
+        <div class="entry">
+          <p class="explain">Different neurons encode different aspects of a journey. A hippocampal place cell may respond strongly near one location. An entorhinal grid cell responds at multiple locations arranged in a repeating pattern. A head direction cell responds most strongly when the head points in a particular direction.</p>
+          <div id="tuning" aria-label="Spatial coding demonstration" role="group">
+            <p class="model-note">Illustrative model · Simulated responses</p>
+            <div class="plots">
+              <figure>
+                <div class="field"><img width="190" height="190" src="assets/place.svg" draggable="false" alt="A single dark green field near the left side of a square."></div>
+                <figcaption>Place cell <span class="response">100%</span></figcaption>
+              </figure>
+              <figure>
+                <div class="field"><img width="190" height="190" src="assets/grid.svg" draggable="false" alt="Regularly spaced green peaks lie on a triangular lattice."></div>
+                <figcaption>Grid cell <span class="response">100%</span></figcaption>
+              </figure>
+              <figure>
+                <div class="dial"><img width="190" height="190" src="assets/heading.svg" draggable="false" alt="A polar tuning curve reaches its maximum towards the northeast."><div class="bearing"></div></div>
+                <figcaption>Head direction <span class="response">100%</span></figcaption>
+              </figure>
+            </div>
+            <p class="legend">Darker green shows stronger responses on the maps. The green lobe peaks at 45° on the compass.</p>
+            <div class="controls">
+              <p>Drag on either map or use the sliders. Orange marks the same position on both maps and the current heading on the compass.</p>
+              <div class="ranges">
+                <label for="pos-x">Horizontal <output for="pos-x">32</output><input type="range" id="pos-x" min="0" max="100" value="32"></label>
+                <label for="pos-y">Vertical <output for="pos-y">50</output><input type="range" id="pos-y" min="0" max="100" value="50"></label>
+                <label for="angle">Heading <output for="angle">45°</output><input type="range" id="angle" min="0" max="359" value="45"></label>
+              </div>
+              <div class="experiments">
+                <button id="shift" type="button">Switch grid peaks</button>
+                <button id="rotate" type="button">Turn 90°</button>
+                <button id="restore" type="button">Reset</button>
+              </div>
+              <span class="sr-readout" role="status"></span>
+            </div>
+            <p class="note">Each percentage is relative to that model cell’s peak. The curves are teaching examples created for this site. <a href="https://github.com/bruz-z/bio-inspired-cognitive-navigation-for-robots/blob/main/spatial-codes.js">View the model</a></p>
+          </div>
+          <p class="explain">Two locations can produce the same response in one grid cell. The place cell in this example distinguishes them. Turning in place changes only the head direction response in this simplified model.</p>
+        </div>
+      </section>
+      <section id="maps" aria-labelledby="maps-title">
+        <div class="rail">
+          <h2 id="maps-title">Five ways to map a space</h2>
+          <p class="folio"><a href="Bio-inspired-cognitive-navigation-for-robots.pdf#page=7" title="Open the PDF at page 7">Table 1 · p. 374 ↗</a></p>
+        </div>
+        <div class="entry">
+          <p class="explain">The same detour calls for different kinds of spatial knowledge. Which representation helps depends on the decision the robot faces.</p>
+          <table class="maps">
+            <thead><tr><th scope="col">Map</th><th scope="col">Practical question</th><th scope="col">Trade-off</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Metric</th><td data-label="Practical question">Will the robot fit through the gap?</td><td data-label="Trade-off">Distances and angles support precise motion. Keeping that detail across a large building takes space and computation.</td></tr>
+              <tr><th scope="row">Topological</th><td data-label="Practical question">Which corridors connect?</td><td data-label="Trade-off">A graph of connections scales to many rooms, but an edge alone says little about clearance.</td></tr>
+              <tr><th scope="row">Hybrid</th><td data-label="Practical question">How can a route span several floors?</td><td data-label="Trade-off">A graph links local metric maps. The robot must keep both levels consistent.</td></tr>
+              <tr><th scope="row">Semantic</th><td data-label="Practical question">Where is the charging dock?</td><td data-label="Trade-off">Labels give places and objects meaning. Detecting and updating those labels adds processing time.</td></tr>
+              <tr><th scope="row">Implicit</th><td data-label="Practical question">What might the robot see after a turn?</td><td data-label="Trade-off">A network can learn a compact spatial code from experience. Its predictions depend on training data and can be difficult to interpret.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="deployment" aria-labelledby="deployment-title">
+        <div class="rail">
+          <h2 id="deployment-title">Deployment</h2>
+          <p class="folio"><a href="Bio-inspired-cognitive-navigation-for-robots.pdf#page=8" title="Open the PDF at page 8">pp. 375–376 ↗</a></p>
+        </div>
+        <div class="entry">
+          <p class="explain"><strong>On-board sensing.</strong> An event camera reports local changes in brightness as they occur. A spiking network can process those events as they arrive, saving work when little changes. The practical test is whether the whole robot can recognize a place or dodge an obstacle within its power and latency limits.</p>
+          <p class="explain"><strong>One robot.</strong> Moving from a familiar building to a new site tests which parts of perception, planning and control transfer. A robot may recognize the same kind of doorway yet need a different approach on uneven ground.</p>
+          <p class="explain"><strong>A team of robots.</strong> Robots exploring a tunnel may have only intermittent contact. Two robots that see the same junction from opposite ends must reconcile their frames of reference before either can use the other’s directions.</p>
+        </div>
+      </section>
+      <section id="benchmarks" aria-labelledby="benchmarks-title">
+        <div class="rail">
+          <h2 id="benchmarks-title">Benchmarks</h2>
+          <p class="folio"><a href="Bio-inspired-cognitive-navigation-for-robots.pdf#page=9" title="Open the PDF at page 9">Table 2 · p. 376 ↗</a></p>
+        </div>
+        <div class="entry">
+          <p class="explain">The review highlights five ways to test navigation. Each benchmark isolates a different capability, so a high score on one task leaves others untested.</p>
+          <table class="bench">
+            <thead><tr><th scope="col">Benchmark</th><th scope="col">Skill</th><th scope="col">Example question</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://lamar.ethz.ch/">LaMAR <span aria-hidden="true">↗</span></a></th><td data-label="Skill">Localization</td><td data-label="Example question">Can a camera be located in a previously mapped scene?</td></tr>
+              <tr><th scope="row"><a href="https://doi.org/10.1109/WACV57701.2024.00044">360BEV <span aria-hidden="true">↗</span></a></th><td data-label="Skill">Mapping</td><td data-label="Example question">How well does a panorama recover a labelled overhead view of a room?</td></tr>
+              <tr><th scope="row"><a href="https://open-eqa.github.io/">OpenEQA <span aria-hidden="true">↗</span></a></th><td data-label="Skill">Memory</td><td data-label="Example question">Can an agent answer a question about something it saw earlier?</td></tr>
+              <tr><th scope="row"><a href="https://aihabitat.org/challenge/2022/">ObjectNav <span aria-hidden="true">↗</span></a></th><td data-label="Skill">Planning</td><td data-label="Example question">Can the robot reach an object of a requested category by an efficient route?</td></tr>
+              <tr><th scope="row"><a href="https://github.com/boschresearch/remroc">ReMRoC <span aria-hidden="true">↗</span></a></th><td data-label="Skill">Coordination</td><td data-label="Example question">How reliably can several robots reach their goals in a space shared with people?</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="outlook" aria-labelledby="outlook-title">
+        <div class="rail">
+          <h2 id="outlook-title">Open questions</h2>
+          <p class="folio"><a href="Bio-inspired-cognitive-navigation-for-robots.pdf#page=9" title="Open the PDF at page 9">pp. 376–378 ↗</a></p>
+        </div>
+        <div class="entry">
+          <p class="explain"><strong>Richer maps.</strong> How can a map represent the width of a doorway, what lies beyond it and when people are likely to pass through it?</p>
+          <p class="explain"><strong>Transfer across robots.</strong> What can a larger robot reuse from a smaller robot’s experience if the two have different sensors and cannot fit through the same gaps?</p>
+          <p class="explain"><strong>Spatial reasoning.</strong> Can a foundation model predict the view after a turn and revise its plan when the actual view differs from that prediction?</p>
+        </div>
+      </section>
+      <section id="reading" aria-labelledby="reading-title">
+        <div class="rail">
+          <h2 id="reading-title">Further reading</h2>
+          <p class="folio">137 references</p>
+        </div>
+        <div class="entry">
+          <ul class="reading">
+            <li><a href="references.html#ref-6">How does a cognitive map organize knowledge?</a> <small>Behrens · 2018 · Ref. 6</small></li>
+            <li><a href="references.html#ref-43">Which future states does a map represent?</a> <small>Stachenfeld · 2017 · Ref. 43</small></li>
+            <li><a href="references.html#ref-11">How might replay support reconstruction?</a> <small>Spens · 2024 · Ref. 11</small></li>
+            <li><a href="references.html#ref-79">When do grid-like codes emerge in an artificial agent?</a> <small>Banino · 2018 · Ref. 79</small></li>
+            <li><a href="references.html#ref-107">Can a robot recognize places on a tight energy budget?</a> <small>Hines · 2025 · Ref. 107</small></li>
+          </ul>
+          <div class="links"><a class="primary" href="references.html">Search all references <span aria-hidden="true">→</span></a>
+            <a href="references.csv" download>Download CSV <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
       <section id="abstract">
-        <div><h2>Abstract</h2></div>
+        <div><h2>Abstract</h2><p class="folio"><a href="Bio-inspired-cognitive-navigation-for-robots.pdf" download>Download PDF ↓</a></p></div>
         <p class="prose">Animals navigate unfamiliar environments for hours on minimal energy, yet current robotic navigation systems — whether model-based or data-driven — struggle to generalize, operate within tight energy budgets or respond rapidly enough to changing conditions. These shortcomings reflect a fundamental absence: robots lack the integrated cognitive architecture that underpins biological navigation. This Review examines how biological principles can close this gap, showing that cognitive maps, adaptive memory and hierarchical planning translate into robotic architectures capable of flexible, energy-efficient navigation, and evaluates real-world deployment, including low-power neuromorphic implementations. Bridging biology and engineering will require advances in spatial representation, knowledge use and spatial reasoning, together with sustained interdisciplinary collaboration.</p>
       </section>
       <section id="citation">
@@ -189,11 +365,22 @@
       </section>
     </article>
   </main>
-  <footer class="frame">
+  <footer class="frame"><span>Article © Springer Nature Limited 2026</span>
     <a href="https://doi.org/10.1038/s44287-026-00294-7">doi:10.1038/s44287-026-00294-7</a>
     <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
   <script>
+    const menu = document.querySelector('.menu');
+    menu.querySelector('nav').addEventListener('click', () => { menu.open = false; });
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
     const statusText = document.getElementById('status');
     for (const button of document.querySelectorAll('[data-copy]')) {
       const source = document.getElementById(button.dataset.copy);
