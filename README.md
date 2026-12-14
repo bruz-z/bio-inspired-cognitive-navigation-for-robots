@@ -140,7 +140,7 @@ Hao, Z. et al. Bio-inspired cognitive navigation for robots. *Nat. Rev. Electr. 
 29. DiCarlo, J. J., Zoccolan, D. & Rust, N. C. [How Does the Brain Solve Visual Object Recognition?](<https://doi.org/10.1016/j.neuron.2012.01.010>) *Neuron 73, 415–434* (2012).
 30. Peer, M., Brunec, I. K., Newcombe, N. S. & Epstein, R. A. [Structuring Knowledge with Cognitive Maps and Cognitive Graphs](<https://doi.org/10.1016/j.tics.2020.10.004>). *Trends in Cognitive Sciences 25, 37–54* (2021).
 31. Troiani, V., Stigliani, A., Smith, M. E. & Epstein, R. A. [Multiple Object Properties Drive Scene-Selective Regions](<https://doi.org/10.1093/cercor/bhs364>). *Cerebral Cortex 24, 883–897* (2014).
-32. Cheng, K., Huttenlocher, J. & Newcombe, N. S. [25 years of research on the use of geometry in spatial reorientation: a current theoretical perspective](<https://doi.org/10.3758/s13423-013-0416-1>). *Psychonomic Bulletin &amp; Review 20, 1033–1054* (2013).
+32. Cheng, K., Huttenlocher, J. & Newcombe, N. S. [25 years of research on the use of geometry in spatial reorientation: a current theoretical perspective](<https://doi.org/10.3758/s13423-013-0416-1>). *Psychonomic Bulletin & Review 20, 1033–1054* (2013).
 33. Krupic, J., Bauza, M., Burton, S., Barry, C. & O’Keefe, J. [Grid cell symmetry is shaped by environmental geometry](<https://doi.org/10.1038/nature14153>). *Nature 518, 232–235* (2015).
 34. Collett, T. S. & Graham, P. [Animal Navigation: Path Integration, Visual Landmarks and Cognitive Maps](<https://doi.org/10.1016/j.cub.2004.06.013>). *Current Biology 14, R475–R477* (2004).
 35. Basu, J. & Nagel, K. [Neural circuits for goal-directed navigation across species](<https://doi.org/10.1016/j.tins.2024.09.005>). *Trends in Neurosciences 47, 904–917* (2024).
@@ -152,7 +152,7 @@ Hao, Z. et al. Bio-inspired cognitive navigation for robots. *Nat. Rev. Electr. 
 41. Kjelstrup, K. B. et al. [Finite Scale of Spatial Representation in the Hippocampus](<https://doi.org/10.1126/science.1157086>). *Science 321, 140–143* (2008).
 42. Geva-Sagiv, M., Las, L., Yovel, Y. & Ulanovsky, N. [Spatial cognition in bats and rats: from sensory acquisition to multiscale maps and navigation](<https://doi.org/10.1038/nrn3888>). *Nature Reviews Neuroscience 16, 94–108* (2015).
 43. Stachenfeld, K. L., Botvinick, M. M. & Gershman, S. J. [The hippocampus as a predictive map](<https://doi.org/10.1038/nn.4650>). *Nature Neuroscience 20, 1643–1653* (2017).
-44. Keysers, C., Silani, G. & Gazzola, V. [Predictive coding for the actions and emotions of others and its deficits in autism spectrum disorders](<https://doi.org/10.1016/j.neubiorev.2024.105877>). *Neuroscience &amp; Biobehavioral Reviews 167, 105877* (2024).
+44. Keysers, C., Silani, G. & Gazzola, V. [Predictive coding for the actions and emotions of others and its deficits in autism spectrum disorders](<https://doi.org/10.1016/j.neubiorev.2024.105877>). *Neuroscience & Biobehavioral Reviews 167, 105877* (2024).
 45. Alme, C. B. et al. [Place cells in the hippocampus: Eleven maps for eleven rooms](<https://doi.org/10.1073/pnas.1421056111>). *Proceedings of the National Academy of Sciences 111, 18428–18435* (2014).
 46. Farzanfar, D., Spiers, H. J., Moscovitch, M. & Rosenbaum, R. S. [From cognitive maps to spatial schemas](<https://doi.org/10.1038/s41583-022-00655-9>). *Nature Reviews Neuroscience 24, 63–79* (2023).
 47. Chater, N. & Vitányi, P. [Simplicity: a unifying principle in cognitive science?](<https://doi.org/10.1016/S1364-6613(02)00005-0>) *Trends in Cognitive Sciences 7, 19–22* (2003).
@@ -208,7 +208,7 @@ Hao, Z. et al. Bio-inspired cognitive navigation for robots. *Nat. Rev. Electr. 
 97. Liu, D. et al. [Robotic Navigation Based on Experiences and Predictive Map Inspired by Spatial Cognition](<https://doi.org/10.1109/TMECH.2022.3155614>). *IEEE/ASME Transactions on Mechatronics 27, 4316–4326* (2022).
 98. An, D. et al. [ETPNav: Evolving Topological Planning for Vision-Language Navigation in Continuous Environments](<https://doi.org/10.1109/TPAMI.2024.3386695>). *IEEE Transactions on Pattern Analysis and Machine Intelligence 47, 5130–5145* (2025).
 99. Bar, A., Zhou, G., Tran, D., Darrell, T. & LeCun, Y. [Navigation World Models](<https://doi.org/10.1109/CVPR52734.2025.01472>). *CVPR, 15791–15801* (2025).
-100. Friston, K. et al. [Active inference and learning](<https://doi.org/10.1016/j.neubiorev.2016.06.022>). *Neuroscience &amp; Biobehavioral Reviews 68, 862–879* (2016).
+100. Friston, K. et al. [Active inference and learning](<https://doi.org/10.1016/j.neubiorev.2016.06.022>). *Neuroscience & Biobehavioral Reviews 68, 862–879* (2016).
 101. Çatal, O., Verbelen, T., Van de Maele, T., Dhoedt, B. & Safron, A. [Robot navigation as hierarchical active inference](<https://doi.org/10.1016/j.neunet.2021.05.010>). *Neural Networks 142, 192–204* (2021).
 102. Kahneman, D. [Thinking, Fast and Slow](<https://us.macmillan.com/books/9780374275631/thinkingfastandslow/>). *Farrar, Straus and Giroux* (2011).
 103. Wu, Y., Zhang, P., Gu, M., Zheng, J. & Bai, X. [Embodied navigation with multi-modal information: A survey from tasks to methodology](<https://doi.org/10.1016/j.inffus.2024.102532>). *Information Fusion 112, 102532* (2024).
