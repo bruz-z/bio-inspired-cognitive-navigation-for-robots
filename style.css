@@ -62,10 +62,12 @@ h2 {font-size:clamp(30px,2.7vw,37px); line-height:1.1; letter-spacing:-.04em; te
 .lead {font-size:23px; line-height:1.47}
 .folio a,.file-meta a {text-decoration:underline; text-decoration-color:#b1c8c0}
 table {text-align:left; width:100%; border-spacing:0; border-collapse:collapse; font:15.5px/1.55 var(--sans)}
-.lead + table {margin-top:20px}
+.lead + .explain,.explain + .explain {margin-top:14px}
+.explain strong {color:var(--ink); font-weight:600}
+.explain + table {margin-top:20px}
 .questions {padding-left:1.15em}
 .questions li::marker {color:var(--green)}
-.questions li + li {margin-top:6px}
+.questions li + li {margin-top:10px}
 td,th {vertical-align:top; padding:14px 16px; border-bottom:1px solid #dbe2dc}
 thead th {padding:11px 16px; color:#155349; background:#eaf1eb; font-size:14px; font-weight:600}
 tbody th {font-weight:600; width:19%}
@@ -168,7 +170,7 @@ footer {flex-wrap:wrap; border-top:1px solid var(--rule); padding:26px 0 40px; f
   table,tbody,tr,th,td {display:block; width:100%!important}
   thead {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
   table {font-size:15px}
-  .lead + table {margin-top:16px}
+  .explain + table {margin-top:16px}
   td,th {border:0; padding:0}
   tbody tr {padding:14px 0 17px; border-top:1px solid var(--rule)}
   tbody tr:last-child {padding-bottom:0}

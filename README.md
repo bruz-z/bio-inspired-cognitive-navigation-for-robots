@@ -19,39 +19,53 @@ Animals navigate unfamiliar environments for hours on minimal energy, yet curren
 
 ## From biology to robotics
 
-**How does a robot reach its charger when the usual corridor is blocked?**
+<sub>[Fig. 3 · pp. 369–375](https://bruz-z.github.io/bio-inspired-cognitive-navigation-for-robots/Bio-inspired-cognitive-navigation-for-robots.pdf#page=6)</sub>
+
+**How can a robot recognize a familiar place after a long detour?**
+
+Place cells in the hippocampus signal specific locations. Grid cells in the entorhinal cortex fire at regularly spaced positions. These signals help mammals build cognitive maps. The review examines how robots can combine such maps with memory and planning.
 
 <p align="center">
   <img src="assets/cognitive-navigation.jpg" width="330" alt="An orange path links a neuron, a pattern of grid cell firing fields and a wheeled robot."><br>
   <sub>AI-generated concept illustration</sub>
 </p>
 
-| Function | Biological principle | Robot example |
+| Function | Biological principle | Robotic implementation |
 |---|---|---|
-| **Localization** | Landmarks correct drift in path integration. | Use a familiar doorway to update the position estimate. |
-| **Cognitive maps** | Place cells and grid cells encode spatial relationships. | Link rooms through shared doorways. |
-| **Memory** | Neural replay can reinforce route memories. | Recall a shortcut from an earlier trip. |
-| **Planning** | Hierarchical planning breaks a route into subgoals. | Choose a corridor, then steer around obstacles. |
+| **Localization** | Path integration estimates position from self-motion. Familiar landmarks correct accumulated drift. | By matching a camera image to an earlier view, a robot can correct drift in its odometry. |
+| **Cognitive maps** | Mammals encode space at multiple scales, preserving finer detail at important locations and anticipating future movements. | A successor representation encodes likely future locations, helping the robot replan when its goal changes. |
+| **Memory** | The hippocampus records individual episodes. Consolidation turns recurring patterns across episodes into lasting knowledge. | Robots can retrieve stored landmarks from visual cues. Teacher–student networks offer one way to consolidate experience across journeys. |
+| **Hierarchical planning** | People choose a route, then adjust their steps as obstacles appear. | A global planner selects subgoals. A local controller avoids obstacles without recalculating the entire route. |
 
 ## Five ways to map a space
 
-| Map | Practical question | Trade-off |
+<sub>[Table 1 · p. 374](https://bruz-z.github.io/bio-inspired-cognitive-navigation-for-robots/Bio-inspired-cognitive-navigation-for-robots.pdf#page=7)</sub>
+
+| Map | What it encodes | Strengths and limitations |
 |---|---|---|
-| Metric | Is the gap wide enough? | Detailed geometry takes more memory. |
-| Topological | Which rooms connect? | A graph may omit doorway widths. |
-| Hybrid | Which route to the lift is shortest? | Local maps must align with a global graph. |
-| Semantic | Where is the charger? | Labels need updating when objects move. |
-| Implicit | What lies around the corner? | Learned predictions can be hard to interpret. |
+| **Euclidean** | Precise 3D coordinates | High precision in small spaces, limited scalability. |
+| **Topological** | Places linked in a graph | Scales to large environments but lacks precise distances. |
+| **Hybrid** | Local metric maps within a global graph | Balances precision and scale at a higher computational cost. |
+| **Semantic** | Geometry with object and place labels | Helps identify landmarks named in instructions. Building the map requires substantial computation. |
+| **Implicit** | Spatial relationships learned by a neural network | Learned features can transfer to new settings. They require extensive training data and can be hard to interpret. |
 
 ## Deployment
 
-Spiking networks can save energy by processing only the changes in brightness that event cameras detect. Teams of robots must align their maps even when communication is intermittent.
+<sub>[pp. 375–376](https://bruz-z.github.io/bio-inspired-cognitive-navigation-for-robots/Bio-inspired-cognitive-navigation-for-robots.pdf#page=8)</sub>
+
+**Energy efficiency.** Event cameras report changes in brightness as they occur. Spiking neural networks process these events on demand, reducing redundant computation during place recognition and obstacle avoidance.
+
+**Single-robot generalization.** A robot that navigates an office may struggle in a forest. Recombining learned perception, planning and control modules could help it adapt to unfamiliar terrain.
+
+**Multi-robot collaboration.** In tunnels, robots must align their maps without GPS and with limited communication. In public spaces, they must also know when to yield to people.
 
 ## Open questions
 
-- How can maps capture daily changes in foot traffic?
-- What can robots of different sizes learn from each other’s routes?
-- When should an unexpected view trigger a change of plan?
+<sub>[pp. 376–378](https://bruz-z.github.io/bio-inspired-cognitive-navigation-for-robots/Bio-inspired-cognitive-navigation-for-robots.pdf#page=9)</sub>
+
+- **Richer maps.** How can a map link geometry to context, such as the need to slow down near a school?
+- **Knowledge transfer.** How can a robot adapt another platform’s navigation policy with little additional training data?
+- **Spatial reasoning.** Can foundation models plan in unfamiliar spaces? Can world models predict the effects of actions within a robot’s computing budget?
 
 ## Citation
 
