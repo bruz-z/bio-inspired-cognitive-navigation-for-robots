@@ -15,71 +15,50 @@ Published online 22 May 2026 · [doi:10.1038/s44287-026-00294-7](https://doi.org
 
 Animals navigate unfamiliar environments for hours on minimal energy, yet current robotic navigation systems — whether model-based or data-driven — struggle to generalize, operate within tight energy budgets or respond rapidly enough to changing conditions. These shortcomings reflect a fundamental absence: robots lack the integrated cognitive architecture that underpins biological navigation. This Review examines how biological principles can close this gap, showing that cognitive maps, adaptive memory and hierarchical planning translate into robotic architectures capable of flexible, energy-efficient navigation, and evaluates real-world deployment, including low-power neuromorphic implementations. Bridging biology and engineering will require advances in spatial representation, knowledge use and spatial reasoning, together with sustained interdisciplinary collaboration.
 
-[Abstract](#abstract) · [Framework](#from-biology-to-robotics) · [Maps](#five-ways-to-map-a-space) · [Deployment](#deployment) · [Benchmarks](#benchmarks) · [Open questions](#open-questions) · [Citation](#citation) · [References](#references)
+[Abstract](#abstract) · [Framework](#from-biology-to-robotics) · [Maps](#five-ways-to-map-a-space) · [Deployment](#deployment) · [Open questions](#open-questions) · [Citation](#citation) · [References](#references)
 
 ## From biology to robotics
 
-*Reading guide to [the review](https://doi.org/10.1038/s44287-026-00294-7), pp. 369–375, Fig. 3*
-
-**How can a robot use spatial memory to find a detour when a familiar route is blocked?**
-
-Imagine a robot returning to a charging dock. A trolley now blocks the corridor it used yesterday. Stopping short of the trolley is a local decision. Deciding whether another corridor leads to the dock calls for a memory of how places connect.
+**How does a robot reach its charger when the usual corridor is blocked?**
 
 <p align="center">
   <img src="assets/cognitive-navigation.jpg" width="330" alt="An orange path links a neuron, a pattern of grid cell firing fields and a wheeled robot."><br>
   <sub>AI-generated concept illustration</sub>
 </p>
 
-| Function | Biological principle | In a robot |
+| Function | Biological principle | Robot example |
 |---|---|---|
-| **Localization**<br>Where am I? | Path integration tracks position from movement and turns. Recognizing a familiar landmark helps correct the drift that builds up along the way. | A robot combines wheel or inertial measurements with a camera view. Recognizing a doorway can correct its estimated position after a long turn. |
-| **Cognitive maps**<br>What connects to what? | The hippocampus and entorhinal cortex help represent spatial relationships at several scales. Predictive maps also encode which places are likely to come next. | A robot can represent the doorway as a link between rooms. A learned prediction of which places lie ahead can help it evaluate a detour. |
-| **Memory**<br>What is worth keeping? | An unexpected event can trigger replay of a past experience. Over time, recurring patterns across episodes can become more general knowledge. | A robot could store a distinctive junction and retrieve it on a later trip. It still has to distinguish a temporary obstruction from a lasting change to the building. |
-| **Planning**<br>Which decision comes first? | People can plan a route through a building and adjust their steps to avoid obstacles along the way. | A global planner selects the next corridor. A local controller steers through the doorway and responds to people crossing the path. |
+| **Localization** | Landmarks correct drift in path integration. | Use a familiar doorway to update the position estimate. |
+| **Cognitive maps** | Place cells and grid cells encode spatial relationships. | Link rooms through shared doorways. |
+| **Memory** | Neural replay can reinforce route memories. | Recall a shortcut from an earlier trip. |
+| **Planning** | Hierarchical planning breaks a route into subgoals. | Choose a corridor, then steer around obstacles. |
 
 ## Five ways to map a space
 
-The same detour calls for different kinds of spatial knowledge. These examples explain the trade-offs in Table 1 on p. 374.
-
 | Map | Practical question | Trade-off |
 |---|---|---|
-| Metric | Will the robot fit through the gap? | Distances and angles support precise motion. Keeping that detail across a large building takes space and computation. |
-| Topological | Which corridors connect? | A graph of connections scales to many rooms, but an edge alone says little about clearance. |
-| Hybrid | How can a route span several floors? | A graph links local metric maps. The robot must keep both levels consistent. |
-| Semantic | Where is the charging dock? | Labels give places and objects meaning. Detecting and updating those labels adds processing time. |
-| Implicit | What might the robot see after a turn? | A network can learn a compact spatial code from experience. Its predictions depend on training data and can be difficult to interpret. |
+| Metric | Is the gap wide enough? | Detailed geometry takes more memory. |
+| Topological | Which rooms connect? | A graph may omit doorway widths. |
+| Hybrid | Which route to the lift is shortest? | Local maps must align with a global graph. |
+| Semantic | Where is the charger? | Labels need updating when objects move. |
+| Implicit | What lies around the corner? | Learned predictions can be hard to interpret. |
 
 ## Deployment
 
-**On-board sensing.** An event camera reports local changes in brightness as they occur. A spiking network can process those events as they arrive, saving work when little changes. The practical test is whether the whole robot can recognize a place or dodge an obstacle within its power and latency limits.
-
-**One robot.** Moving from a familiar building to a new site tests which parts of perception, planning and control transfer. A robot may recognize the same kind of doorway yet need a different approach on uneven ground.
-
-**A team of robots.** Robots exploring a tunnel may have only intermittent contact. Two robots that see the same junction from opposite ends must reconcile their frames of reference before either can use the other’s directions.
-
-## Benchmarks
-
-The review highlights five ways to test navigation (Table 2, p. 376). Each benchmark isolates a different capability, so a high score on one task leaves others untested.
-
-| Benchmark | Skill | Example question |
-|---|---|---|
-| [LaMAR](https://lamar.ethz.ch/) | Localization | Can a camera be located in a previously mapped scene? |
-| [360BEV](https://doi.org/10.1109/WACV57701.2024.00044) | Mapping | How well does a panorama recover a labelled overhead view of a room? |
-| [OpenEQA](https://open-eqa.github.io/) | Memory | Can an agent answer a question about something it saw earlier? |
-| [ObjectNav](https://aihabitat.org/challenge/2022/) | Planning | Can the robot reach an object of a requested category by an efficient route? |
-| [ReMRoC](https://github.com/boschresearch/remroc) | Coordination | How reliably can several robots reach their goals in a space shared with people? |
+Spiking networks can save energy by processing only the changes in brightness that event cameras detect. Teams of robots must align their maps even when communication is intermittent.
 
 ## Open questions
 
-**Richer maps.** How can a map represent the width of a doorway, what lies beyond it and when people are likely to pass through it?
-
-**Transfer across robots.** What can a larger robot reuse from a smaller robot’s experience if the two have different sensors and cannot fit through the same gaps?
-
-**Spatial reasoning.** Can a foundation model predict the view after a turn and revise its plan when the actual view differs from that prediction?
+- How can maps capture daily changes in foot traffic?
+- What can robots of different sizes learn from each other’s routes?
+- When should an unexpected view trigger a change of plan?
 
 ## Citation
 
 Hao, Z. et al. Bio-inspired cognitive navigation for robots. *Nat. Rev. Electr. Eng.* **3**, 368–380 (2026). [https://doi.org/10.1038/s44287-026-00294-7](https://doi.org/10.1038/s44287-026-00294-7)
+
+<details>
+<summary>BibTeX</summary>
 
 ```bibtex
 @article{Hao2026BioInspired,
@@ -101,6 +80,8 @@ Hao, Z. et al. Bio-inspired cognitive navigation for robots. *Nat. Rev. Electr. 
   url     = {https://doi.org/10.1038/s44287-026-00294-7}
 }
 ```
+
+</details>
 
 [**Download the full article**](https://raw.githubusercontent.com/bruz-z/bio-inspired-cognitive-navigation-for-robots/main/Bio-inspired-cognitive-navigation-for-robots.pdf) · PDF · 13 pages · 1.4 MB · © Springer Nature Limited 2026
 

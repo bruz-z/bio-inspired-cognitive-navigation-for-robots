@@ -111,7 +111,7 @@
 }
   </script>
   <link rel="icon" type="image/svg+xml" href="compass.svg">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <meta property="og:image" content="https://bruz-z.github.io/bio-inspired-cognitive-navigation-for-robots/assets/cognitive-navigation.jpg">
   <meta property="og:image:width" content="1254">
   <meta property="og:image:height" content="1254">
@@ -124,7 +124,6 @@
     <nav class="wide-nav" aria-label="Article">
       <a href="#abstract">Abstract</a>
       <a href="#framework">Framework</a>
-      <a href="#benchmarks">Benchmarks</a>
       <a href="#citation">Citation</a>
       <a href="#references">References</a>
       <a href="https://github.com/bruz-z/bio-inspired-cognitive-navigation-for-robots">GitHub <span aria-hidden="true">↗</span></a>
@@ -136,7 +135,6 @@
           <a href="#framework">Framework</a>
           <a href="#maps">Maps</a>
           <a href="#deployment">Deployment</a>
-          <a href="#benchmarks">Benchmarks</a>
           <a href="#outlook">Open questions</a>
           <a href="#citation">Citation</a>
           <a href="#references">References</a>
@@ -188,15 +186,14 @@
           <p class="folio"><a href="Bio-inspired-cognitive-navigation-for-robots.pdf#page=6" title="Open the PDF at page 6">pp. 369–375 · Fig. 3 ↗</a></p>
         </div>
         <div class="entry">
-          <p class="lead">How can a robot use spatial memory to find a detour when a familiar route is blocked?</p>
-          <p class="explain">Imagine a robot returning to a charging dock. A trolley now blocks the corridor it used yesterday. Stopping short of the trolley is a local decision. Deciding whether another corridor leads to the dock calls for a memory of how places connect.</p>
+          <p class="lead">How does a robot reach its charger when the usual corridor is blocked?</p>
           <table class="functions">
-            <thead><tr><th scope="col">Function</th><th scope="col">Biological principle</th><th scope="col">In a robot</th></tr></thead>
+            <thead><tr><th scope="col">Function</th><th scope="col">Biological principle</th><th scope="col">Robot example</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Localization<small>Where am I?</small></th><td data-label="Biological principle">Path integration tracks position from movement and turns. Recognizing a familiar landmark helps correct the drift that builds up along the way.</td><td data-label="In a robot">A robot combines wheel or inertial measurements with a camera view. Recognizing a doorway can correct its estimated position after a long turn.</td></tr>
-              <tr><th scope="row">Cognitive maps<small>What connects to what?</small></th><td data-label="Biological principle">The hippocampus and entorhinal cortex help represent spatial relationships at several scales. Predictive maps also encode which places are likely to come next.</td><td data-label="In a robot">A robot can represent the doorway as a link between rooms. A learned prediction of which places lie ahead can help it evaluate a detour.</td></tr>
-              <tr><th scope="row">Memory<small>What is worth keeping?</small></th><td data-label="Biological principle">An unexpected event can trigger replay of a past experience. Over time, recurring patterns across episodes can become more general knowledge.</td><td data-label="In a robot">A robot could store a distinctive junction and retrieve it on a later trip. It still has to distinguish a temporary obstruction from a lasting change to the building.</td></tr>
-              <tr><th scope="row">Planning<small>Which decision comes first?</small></th><td data-label="Biological principle">People can plan a route through a building and adjust their steps to avoid obstacles along the way.</td><td data-label="In a robot">A global planner selects the next corridor. A local controller steers through the doorway and responds to people crossing the path.</td></tr>
+              <tr><th scope="row">Localization</th><td data-label="Biological principle">Landmarks correct drift in path integration.</td><td data-label="Robot example">Use a familiar doorway to update the position estimate.</td></tr>
+              <tr><th scope="row">Cognitive maps</th><td data-label="Biological principle">Place cells and grid cells encode spatial relationships.</td><td data-label="Robot example">Link rooms through shared doorways.</td></tr>
+              <tr><th scope="row">Memory</th><td data-label="Biological principle">Neural replay can reinforce route memories.</td><td data-label="Robot example">Recall a shortcut from an earlier trip.</td></tr>
+              <tr><th scope="row">Planning</th><td data-label="Biological principle">Hierarchical planning breaks a route into subgoals.</td><td data-label="Robot example">Choose a corridor, then steer around obstacles.</td></tr>
             </tbody>
           </table>
         </div>
@@ -207,15 +204,14 @@
           <p class="folio"><a href="Bio-inspired-cognitive-navigation-for-robots.pdf#page=7" title="Open the PDF at page 7">Table 1 · p. 374 ↗</a></p>
         </div>
         <div class="entry">
-          <p class="explain">The same detour calls for different kinds of spatial knowledge. Which representation helps depends on the decision the robot faces.</p>
           <table class="maps">
             <thead><tr><th scope="col">Map</th><th scope="col">Practical question</th><th scope="col">Trade-off</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Metric</th><td data-label="Practical question">Will the robot fit through the gap?</td><td data-label="Trade-off">Distances and angles support precise motion. Keeping that detail across a large building takes space and computation.</td></tr>
-              <tr><th scope="row">Topological</th><td data-label="Practical question">Which corridors connect?</td><td data-label="Trade-off">A graph of connections scales to many rooms, but an edge alone says little about clearance.</td></tr>
-              <tr><th scope="row">Hybrid</th><td data-label="Practical question">How can a route span several floors?</td><td data-label="Trade-off">A graph links local metric maps. The robot must keep both levels consistent.</td></tr>
-              <tr><th scope="row">Semantic</th><td data-label="Practical question">Where is the charging dock?</td><td data-label="Trade-off">Labels give places and objects meaning. Detecting and updating those labels adds processing time.</td></tr>
-              <tr><th scope="row">Implicit</th><td data-label="Practical question">What might the robot see after a turn?</td><td data-label="Trade-off">A network can learn a compact spatial code from experience. Its predictions depend on training data and can be difficult to interpret.</td></tr>
+              <tr><th scope="row">Metric</th><td data-label="Practical question">Is the gap wide enough?</td><td data-label="Trade-off">Detailed geometry takes more memory.</td></tr>
+              <tr><th scope="row">Topological</th><td data-label="Practical question">Which rooms connect?</td><td data-label="Trade-off">A graph may omit doorway widths.</td></tr>
+              <tr><th scope="row">Hybrid</th><td data-label="Practical question">Which route to the lift is shortest?</td><td data-label="Trade-off">Local maps must align with a global graph.</td></tr>
+              <tr><th scope="row">Semantic</th><td data-label="Practical question">Where is the charger?</td><td data-label="Trade-off">Labels need updating when objects move.</td></tr>
+              <tr><th scope="row">Implicit</th><td data-label="Practical question">What lies around the corner?</td><td data-label="Trade-off">Learned predictions can be hard to interpret.</td></tr>
             </tbody>
           </table>
         </div>
@@ -226,28 +222,7 @@
           <p class="folio"><a href="Bio-inspired-cognitive-navigation-for-robots.pdf#page=8" title="Open the PDF at page 8">pp. 375–376 ↗</a></p>
         </div>
         <div class="entry">
-          <p class="explain"><strong>On-board sensing.</strong> An event camera reports local changes in brightness as they occur. A spiking network can process those events as they arrive, saving work when little changes. The practical test is whether the whole robot can recognize a place or dodge an obstacle within its power and latency limits.</p>
-          <p class="explain"><strong>One robot.</strong> Moving from a familiar building to a new site tests which parts of perception, planning and control transfer. A robot may recognize the same kind of doorway yet need a different approach on uneven ground.</p>
-          <p class="explain"><strong>A team of robots.</strong> Robots exploring a tunnel may have only intermittent contact. Two robots that see the same junction from opposite ends must reconcile their frames of reference before either can use the other’s directions.</p>
-        </div>
-      </section>
-      <section id="benchmarks" aria-labelledby="benchmarks-title">
-        <div class="rail">
-          <h2 id="benchmarks-title">Benchmarks</h2>
-          <p class="folio"><a href="Bio-inspired-cognitive-navigation-for-robots.pdf#page=9" title="Open the PDF at page 9">Table 2 · p. 376 ↗</a></p>
-        </div>
-        <div class="entry">
-          <p class="explain">The review highlights five ways to test navigation. Each benchmark isolates a different capability, so a high score on one task leaves others untested.</p>
-          <table class="bench">
-            <thead><tr><th scope="col">Benchmark</th><th scope="col">Skill</th><th scope="col">Example question</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><a href="https://lamar.ethz.ch/">LaMAR <span aria-hidden="true">↗</span></a></th><td data-label="Skill">Localization</td><td data-label="Example question">Can a camera be located in a previously mapped scene?</td></tr>
-              <tr><th scope="row"><a href="https://doi.org/10.1109/WACV57701.2024.00044">360BEV <span aria-hidden="true">↗</span></a></th><td data-label="Skill">Mapping</td><td data-label="Example question">How well does a panorama recover a labelled overhead view of a room?</td></tr>
-              <tr><th scope="row"><a href="https://open-eqa.github.io/">OpenEQA <span aria-hidden="true">↗</span></a></th><td data-label="Skill">Memory</td><td data-label="Example question">Can an agent answer a question about something it saw earlier?</td></tr>
-              <tr><th scope="row"><a href="https://aihabitat.org/challenge/2022/">ObjectNav <span aria-hidden="true">↗</span></a></th><td data-label="Skill">Planning</td><td data-label="Example question">Can the robot reach an object of a requested category by an efficient route?</td></tr>
-              <tr><th scope="row"><a href="https://github.com/boschresearch/remroc">ReMRoC <span aria-hidden="true">↗</span></a></th><td data-label="Skill">Coordination</td><td data-label="Example question">How reliably can several robots reach their goals in a space shared with people?</td></tr>
-            </tbody>
-          </table>
+          <p class="explain">Spiking networks can save energy by processing only the changes in brightness that event cameras detect. Teams of robots must align their maps even when communication is intermittent.</p>
         </div>
       </section>
       <section id="outlook" aria-labelledby="outlook-title">
@@ -256,9 +231,11 @@
           <p class="folio"><a href="Bio-inspired-cognitive-navigation-for-robots.pdf#page=9" title="Open the PDF at page 9">pp. 376–378 ↗</a></p>
         </div>
         <div class="entry">
-          <p class="explain"><strong>Richer maps.</strong> How can a map represent the width of a doorway, what lies beyond it and when people are likely to pass through it?</p>
-          <p class="explain"><strong>Transfer across robots.</strong> What can a larger robot reuse from a smaller robot’s experience if the two have different sensors and cannot fit through the same gaps?</p>
-          <p class="explain"><strong>Spatial reasoning.</strong> Can a foundation model predict the view after a turn and revise its plan when the actual view differs from that prediction?</p>
+          <ul class="explain questions">
+            <li>How can maps capture daily changes in foot traffic?</li>
+            <li>What can robots of different sizes learn from each other’s routes?</li>
+            <li>When should an unexpected view trigger a change of plan?</li>
+          </ul>
         </div>
       </section>
       <section id="citation">
